@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Transactions | BankInsight{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h1>Transactions</h1><p class="muted">Record deposits and withdrawals and review transaction history.</p></div></div>
+<section class="panel"><h2>New transaction</h2>
+{% if customers %}<form method="post" class="transaction-form">
+<label>Customer<select name="customer_id" required>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }} — {{ c.account_number }} (₹{{ "%.2f"|format(c.balance) }})</option>{% endfor %}</select></label>
+<label>Transaction type<select name="kind"><option>Deposit</option><option>Withdrawal</option></select></label>
+<label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+<label>Note<input name="note" placeholder="Optional description"></label><button class="btn" type="submit">Submit transaction</button></form>
+{% else %}<p class="empty">Add a customer before recording a transaction.</p>{% endif %}
+</section>
+<section class="panel"><div class="panel-head"><h2>Transaction history</h2><span class="muted">Latest 50 records</span></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Account</th><th>Type</th><th>Note</th><th>Amount</th></tr></thead><tbody>
+{% for t in transactions %}<tr><td>{{ t.created_at }}</td><td>{{ t.name }}</td><td>{{ t.account_number }}</td><td><span class="pill {{ 'green' if t.kind == 'Deposit' else 'orange-text' }}">{{ t.kind }}</span></td><td>{{ t.note }}</td><td>₹{{ "%.2f"|format(t.amount) }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No transactions recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
