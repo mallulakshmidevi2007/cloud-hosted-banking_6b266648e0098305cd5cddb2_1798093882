@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Customers | BankInsight{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER RECORDS</p><h1>Customers</h1><p class="muted">Add, search and view bank customers.</p></div></div>
+<div class="two-col align-start">
+<section class="panel"><h2>Add customer</h2><form method="post" class="form-grid">
+<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label>
+<label>Phone<input name="phone" required></label><label>Account number<input name="account_number" required placeholder="Example: BI1004"></label>
+<label class="wide">Opening balance (₹)<input name="opening_balance" type="number" min="0" step="0.01" value="0" required></label>
+<button class="btn wide" type="submit">Add customer</button></form></section>
+<section class="panel"><h2>Find a customer</h2><form method="get" class="search-form"><input name="q" value="{{ search }}" placeholder="Name, account or phone"><button class="btn" type="submit">Search</button></form><p class="muted tiny">Search results update below.</p></section>
+</div>
+<section class="panel"><div class="panel-head"><h2>Customer list</h2><span class="muted">{{ customers|length }} shown</span></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Account</th><th>Email</th><th>Phone</th><th>Balance</th></tr></thead><tbody>
+{% for c in customers %}<tr><td>{{ c.name }}</td><td>{{ c.account_number }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>₹{{ "%.2f"|format(c.balance) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No customers found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

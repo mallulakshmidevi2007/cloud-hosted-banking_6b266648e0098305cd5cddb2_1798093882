@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login | BankInsight{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="logo-mark">BI</div>
+    <h1>Welcome to BankInsight</h1>
+    <p class="muted">Banking data analytics and reporting system</p>
+    <form method="post">
+      <label>Username</label>
+      <input name="username" autocomplete="username" required placeholder="Enter username">
+      <label>Password</label>
+      <input name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+      <button class="btn full" type="submit">Sign in</button>
+    </form>
+    <p class="demo">Demo login: <b>admin</b> / <b>admin123</b></p>
+  </div>
+</section>
+{% endblock %}
